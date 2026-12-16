@@ -1,13 +1,16 @@
 name: Automation Testing
 
 on:
-  push:
-    branches: [main]
-
-  pull_request:
-    branches: [main]
-
   workflow_dispatch:
+    inputs:
+      headless:
+        description: Run headless or not
+        default: true
+        required: true
+        type: boolean
+        options:
+          - "true"
+          - "false"
 
 permissions:
   contents: read
@@ -32,4 +35,4 @@ jobs:
         run: mvn -B exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.classpathScope=test -Dexec.args="install --with-deps chromium"
 
       - name: Run automation tests
-        run: mvn -B clean test -Dheadless=true -Dslow.mo=0
+        run: mvn -B clean test -Dheadless=${{inputs.headless}} -Dslow.mo=0
