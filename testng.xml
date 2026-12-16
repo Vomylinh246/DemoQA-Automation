@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="DemoQA Automation Suite"
+       parallel="methods"
+       thread-count="2"
+       data-provider-thread-count="2">
+    <listeners>
+        <listener class-name="listeners.TestListener"/>
+    </listeners>
+
+    <test name="Accordion Regression Test">
+        <parameter name="fullName" value="Vo Linh"/>
+        <parameter name="email" value="linh@gmail.com"/>
+        <parameter name="currentAddress" value="NNKT"/>
+        <parameter name="permanentAddress" value="TLT"/>
+        <classes>
+            <class name="tests.TextBoxTest">
+                <methods>
+                    <include name="TC002_TextBox_fillInAllValues"/>
+                </methods>
+            </class>
+        </classes>
+
+
+    </test>
+    <test name="Allure Integration Test">
+
+        <classes>
+            <class name="tests.AccordionTest">
+                <methods>
+                    <include name="TC999_verifyAllureReport"/>
+                </methods>
+            </class>
+        </classes>
+
+    </test>
+
+</suite>
