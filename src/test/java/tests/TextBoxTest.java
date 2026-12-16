@@ -2,6 +2,8 @@ package tests;
 
 import base.Hooks;
 import io.qameta.allure.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Parameters;
@@ -19,6 +21,7 @@ import org.testng.annotations.AfterMethod;
 @Epic("DemoQA Automation")
 @Feature("Elements - Text Box")
 public class TextBoxTest extends Hooks {
+    private static final Logger log = LoggerFactory.getLogger(TextBoxTest.class);
     private final ThreadLocal<TextBoxPage> textBoxPage =
             new ThreadLocal<>();
 
@@ -80,7 +83,6 @@ public class TextBoxTest extends Hooks {
         getTextBoxPage().verifyElementText(Locators.textBoxOutputEmail, "Email:" + email);
         getTextBoxPage().verifyElementText(Locators.textBoxOutputCurrentArea, "Current Address :" + currentAddress);
         getTextBoxPage().verifyElementText(Locators.textBoxOutputPermananetAddress, "Permananet Address :" + permanentAddress);
-
     }
 
     /* @DataProvider(name = "textBoxExcelData")

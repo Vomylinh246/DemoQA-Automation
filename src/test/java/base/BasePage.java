@@ -79,7 +79,7 @@ public class BasePage {
     public void verifyElementText(
             String locator, String expectedValue) {
 
-        logger.info("Verify text of element: {}", locator);
+        logger.info("Verify text of element 123: {}", locator);
 
         Allure.step("Verify text of: " + locator, () -> {
 
