@@ -11,6 +11,8 @@ on:
         options:
           - "true"
           - "false"
+  schedule:
+    - cron: '30 1 * * *'
 
 permissions:
   contents: read
