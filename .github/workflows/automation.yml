@@ -11,6 +11,8 @@ on:
         options:
           - "true"
           - "false"
+  schedule:
+    - cron: '30 1 * * *'
 
 permissions:
   contents: read
@@ -36,3 +38,29 @@ jobs:
 
       - name: Run automation tests
         run: mvn -B clean test -Dheadless=${{inputs.headless}} -Dslow.mo=0
+
+      - name: Generate Allure Report
+        if: ${{ !cancelled() && hashFiles('target/allure-results/*-result.json') != '' }}
+        run: mvn -B allure:report -Dallure.report.directory="$GITHUB_WORKSPACE/target/allure-report"
+
+      - name: Upload Allure Report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: allure-report-${{ github.run_attempt }}
+          path: target/allure-report/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Upload Test Evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-evidence-${{ github.run_attempt }}
+          path: |
+            target/allure-results/
+            target/surefire-reports/
+            screenshots/
+            logs/
+          retention-days: 7
+          if-no-files-found: warn
