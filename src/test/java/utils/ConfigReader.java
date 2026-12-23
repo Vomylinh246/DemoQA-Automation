@@ -37,15 +37,26 @@ public class ConfigReader {
 
     public static String get(String key) {
 
-        String value = properties.getProperty(key);
+        System.out.println("Config key: " + key);
 
-        if (value == null) {
+        if ("headless".equals(key)) {
+            System.out.println("System Property: " + System.getProperty(key));
+            System.out.println("File Property: " + properties.getProperty(key));
+        }
+
+        String value = System.getProperty(key);
+
+        if (value == null || value.isBlank()) {
+            value = properties.getProperty(key);
+        }
+
+        if (value == null || value.isBlank()) {
             throw new IllegalArgumentException(
                     "Missing configuration: " + key
             );
         }
 
-        return value.trim();
+        return value;
     }
 
     public static int getInt(String key) {
