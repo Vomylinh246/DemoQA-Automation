@@ -33,8 +33,12 @@ jobs:
           java-version: '17'
           cache: maven
 
-      - name: Install Playwright Chromium
-        run: mvn -B exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.classpathScope=test -Dexec.args="install --with-deps chromium"
+      - name: Install Playwright Browsers
+        run: >-
+          mvn -B org.codehaus.mojo:exec-maven-plugin:3.8.0:java
+          -Dexec.mainClass=com.microsoft.playwright.CLI
+          -Dexec.classpathScope=test
+          -Dexec.args="install --with-deps"
 
       - name: Run automation tests
         run: mvn -B clean test -Dheadless=${{inputs.headless}} -Dslow.mo=0
